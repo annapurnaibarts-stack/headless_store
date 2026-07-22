@@ -384,6 +384,41 @@ button.reset:hover:not(:has(> *)) {
   object-fit: cover;
 }
 
+.store-highlights {
+  background: #f7f7f5;
+  border-radius: 1rem;
+  margin: 2rem 0 3rem;
+  padding: 2rem;
+}
+
+.store-highlights-header {
+  margin-bottom: 1.5rem;
+}
+
+.store-highlights-eyebrow {
+  color: #6b7280;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.store-highlights-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(1, 1fr);
+  @media (min-width: 45em) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.store-highlight-card {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 1.25rem;
+}
+
 .recommended-products-grid {
   display: grid;
   grid-gap: 1.5rem;

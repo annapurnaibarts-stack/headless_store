@@ -65,6 +65,7 @@ export default function Homepage() {
   return (
     <div className="home">
       <FeaturedCollection collection={data.featuredCollection} />
+      <StoreHighlights />
       <RecommendedProducts products={data.recommendedProducts} />
     </div>
   );
@@ -89,6 +90,40 @@ function FeaturedCollection({
       )}
       <h1>{collection.title}</h1>
     </Link>
+  );
+}
+
+function StoreHighlights() {
+  const highlights = [
+    {
+      title: 'Fast delivery',
+      text: 'Quick shipping so your order gets to you without delay.',
+    },
+    {
+      title: 'Easy returns',
+      text: 'A simple return process gives you peace of mind while shopping.',
+    },
+    {
+      title: 'Customer support',
+      text: 'Our team is here to help with questions before and after checkout.',
+    },
+  ];
+
+  return (
+    <section className="store-highlights" aria-label="Store highlights">
+      <div className="store-highlights-header">
+        <p className="store-highlights-eyebrow">Why shoppers love us</p>
+        <h2>Everything you need for a smooth shopping experience</h2>
+      </div>
+      <div className="store-highlights-grid">
+        {highlights.map((item) => (
+          <article key={item.title} className="store-highlight-card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 

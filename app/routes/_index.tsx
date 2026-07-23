@@ -66,6 +66,7 @@ export default function Homepage() {
     <div className="home">
       <FeaturedCollection collection={data.featuredCollection} />
       <StoreHighlights />
+      <ProductSlider products={data.recommendedProducts} />
       <RecommendedProducts products={data.recommendedProducts} />
     </div>
   );
@@ -104,8 +105,8 @@ function StoreHighlights() {
       text: 'A simple return process gives you peace of mind while shopping.',
     },
     {
-      title: 'Customer support',
-      text: 'Our team is here to help with questions before and after checkout.',
+      title: 'Customers support',
+      text: 'Our team is here to help with questions before and after checkout and during order',
     },
   ];
 
@@ -123,6 +124,50 @@ function StoreHighlights() {
           </article>
         ))}
       </div>
+    </section>
+  );
+}
+
+function ProductSlider({
+  products,
+}: {
+  products: Promise<RecommendedProductsQuery | null>;
+}) {
+  return (
+    <section className="product-slider-section" aria-label="Featured products slider">
+      <div className="product-slider-header">
+        <h2>New arrivals</h2>
+        <p>Swipe through some of our latest picks.</p>
+      </div>
+      <Suspense fallback={<div>Loading...</div>}>
+        <Await resolve={products}>
+          {(response) => (
+            <div className="product-slider-track">
+              {response
+                ? response.products.nodes.map((product) => (
+                    <article key={product.id} className="product-slider-card">
+                      {product.featuredImage ? (
+                        <Link to={`/products/${product.handle}`}>
+                          <Image
+                            data={product.featuredImage}
+                            sizes="(min-width: 45em) 25vw, 100vw"
+                          />
+                        </Link>
+                      ) : null}
+                      <div className="product-slider-info">
+                        <h3>{product.title}</h3>
+                        <p>
+                          {product.priceRange.minVariantPrice.amount}{' '}
+                          {product.priceRange.minVariantPrice.currencyCode}
+                        </p>
+                      </div>
+                    </article>
+                  ))
+                : null}
+            </div>
+          )}
+        </Await>
+      </Suspense>
     </section>
   );
 }

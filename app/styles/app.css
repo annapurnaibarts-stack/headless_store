@@ -419,6 +419,42 @@ button.reset:hover:not(:has(> *)) {
   padding: 1.25rem;
 }
 
+.product-slider-section {
+  margin: 2rem 0 3rem;
+}
+
+.product-slider-header {
+  margin-bottom: 1rem;
+}
+
+.product-slider-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  scroll-snap-type: x mandatory;
+}
+
+.product-slider-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  min-width: 220px;
+  padding: 0.75rem;
+  scroll-snap-align: start;
+}
+
+.product-slider-card img {
+  border-radius: 0.5rem;
+  height: 180px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.product-slider-info {
+  margin-top: 0.75rem;
+}
+
 .recommended-products-grid {
   display: grid;
   grid-gap: 1.5rem;
